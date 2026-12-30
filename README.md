@@ -69,13 +69,55 @@ python3 Part3_Agreement_code.py
 
 ## Results
 
-QuPath reproduced the published intensity grades. No single threshold reproduced the published frequencies.
+QuPath reproduced the published intensity grades. No single threshold reproduced the published frequencies. All guardrails passed.
 
-- **Controls.** All guardrails passed. At the calibrated threshold (Cell: DAB OD mean 0.045), the negative controls Fig 4B and 4C had 0.9% and 1.5% positive cells. They had the same values when each was scored with the threshold from the other control. The positive controls Fig 4A and Fig 2B had 60.1% and 58.3%, and the two tumours with high TRPM4 in Fig 2 had 76.6% (2C) and 56.6% (2D).
-- **Intensity.** The mean DAB OD of QuPath-positive cells rose from the weak to the moderate to the strong panels (Spearman rho 0.94, p = 0.0002; exact one-sided Jonckheere-Terpstra p = 0.0008; n = 9).
-- **Frequency.** At the calibrated threshold, every tumour panel had 49% to 86% positive cells, and the ranking did not follow the manual frequency (Spearman rho 0.24, p = 0.54). This threshold was set on pale normal breast tissue. It therefore also counts weakly stained cells. At the QuPath default of 0.2, the ranking followed the manual frequency (rho 0.80, p = 0.009). However, the default threshold counts mainly moderately and strongly stained cells. The three weak panels (D, E, and J) had 0% to 0.8% positive cells against manual frequencies of 30% to 80%. At 0.2, the ranking therefore follows intensity as much as frequency.
+In this section, "Fig 2" and "Fig 4" always refer to the figures of the paper.
 
-Full results are in `Part3_Agreement/Part3_Agreement_results.xlsx`. The cell-by-cell calls are shown in `Part3_Agreement/Part3_Agreement_cellmaps.png`.
+### Analysis regions
+
+Part 1 drew one analysis region in each of the 15 panels. Each region leaves out the panel letter, the box with the manual scores, and the scale bar. I did not analyse Fig 2A, which is a low-power view of the area enlarged in Fig 2B. The green arrow in Fig 2C was boxed, and the 11 cells under it were left out.
+
+![Analysis regions](Part1_Panels/Part1_Panels_overlay.png)
+
+**Analysis regions.** Black outlines show the analysis regions in Fig 2 (left) and Fig 4 (right). The grey dashed box marks the green arrow in Fig 2C.
+
+### Controls and threshold
+
+The positivity threshold was the 99th percentile of the 422 negative-control cells, a Cell: DAB OD mean of 0.045. At this threshold: (i) the negative controls Fig 4B and 4C had 0.9% and 1.5% positive cells, with the same values in the leave-one-out check; (ii) the positive controls Fig 4A and Fig 2B had 60.1% and 58.3%; (iii) the two tumours with high TRPM4 in Fig 2 had 76.6% (2C) and 56.6% (2D); and (iv) the planted control returned 40.2% positive cells against the 40% planted.
+
+The negative-control cells form a narrow peak just above zero. Test-panel cells spread from near zero to above 0.4, and many of them lie between the calibrated threshold and the QuPath default. The positive controls also have a peak below zero, which comes mainly from the unstained lymphoid cells in Fig 2B.
+
+<p align="center"><img src="Part3_Agreement/Part3_Agreement_DABhist.png" width="600" alt="DAB OD distribution"></p>
+
+**DAB OD distribution.** Cell: DAB OD mean in the negative controls (purple), positive controls (green), and test panels (grey). The dashed line is the calibrated threshold (0.045), and the dotted line is the QuPath default (0.2).
+
+### Cell calls
+
+The cell maps show which cells QuPath called positive. In the appendix (Fig 2B), the stained glands are green and the lymphoid cells around them are purple. For the tumour panels, the calibrated threshold also calls weakly stained tumour cells positive (e.g., Fig 4D and 4J).
+
+![Cell maps](Part3_Agreement/Part3_Agreement_cellmaps.png)
+
+**Cell maps.** QuPath cell calls at the calibrated threshold in all 15 regions. Green dots are positive cells, and purple dots are negative cells. Each panel title gives the positive % and the number of cells.
+
+### Intensity
+
+The mean DAB OD of QuPath-positive cells rose from the weak to the moderate to the strong panels (Spearman rho 0.94, p = 0.0002; exact one-sided Jonckheere-Terpstra p = 0.0008; n = 9). The three groups did not overlap: weak panels ranged from 0.07 to 0.10, moderate panels from 0.12 to 0.13, and strong panels from 0.15 to 0.39.
+
+<p align="center"><img src="Part3_Agreement/Part3_Agreement_intensity.png" width="440" alt="Intensity"></p>
+
+**Intensity.** Mean DAB OD of QuPath-positive cells in the tumour panels of Fig 4, grouped by the published manual intensity. Black lines mark the group medians. The plot title gives the Jonckheere-Terpstra p rounded to three decimals.
+
+### Frequency
+
+Neither threshold reproduced the manual frequencies: (i) at the calibrated threshold, every tumour panel had 49% to 86% positive cells, and the ranking did not follow the manual frequency (Spearman rho 0.24, p = 0.54); (ii) at the QuPath default of 0.2, the ranking followed the manual frequency (rho 0.80, p = 0.009), but the three weak panels (D, E, and J) had only 0% to 0.8% positive cells against manual frequencies of 30% to 80%.
+
+The calibrated threshold was set on pale normal breast tissue and also counts weakly stained cells. By contrast, the default threshold counts mainly moderately and strongly stained cells. Its ranking therefore follows intensity as much as frequency.
+
+<p align="center"><img src="Part3_Agreement/Part3_Agreement_scatter.png" width="460" alt="Frequency"></p>
+
+**Frequency.** QuPath positive % at the calibrated threshold against the published manual frequency for the tumour panels of Fig 4. Grey shades show the manual intensity, and open purple circles are the negative controls. The dashed line marks equal values.
+
+Full results are in `Part3_Agreement/Part3_Agreement_results.xlsx`. Each plot has its plotted data in a sheet of this workbook.
 
 ## Citation
 
