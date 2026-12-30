@@ -1,4 +1,4 @@
-﻿Part2_QuPath_run.ps1  2026-12-31 04:58
+﻿Part2_QuPath_run.ps1  2026-12-31 05:27
 [PASS] GR-P2-00: QuPath console found: C:\Users\Wong\AppData\Local\QuPath-0.7.1\QuPath-0.7.1 (console).exe
 ---- Fig2 ----
 WARNING: Unknown module: javafx.graphics specified to --add-opens
@@ -6,85 +6,87 @@ WARNING: Unknown module: javafx.base specified to --add-opens
 WARNING: Unknown module: javafx.web specified to --enable-native-access
 WARNING: Unknown module: javafx.graphics specified to --enable-native-access
 WARNING: Unknown module: javafx.media specified to --enable-native-access
-04:58:50.037 [main] [INFO ] qupath.lib.gui.prefs.PathPrefs - Setting default Locale to en_US
-04:58:50.041 [main] [INFO ] qupath.lib.gui.prefs.PathPrefs - Setting Locale for FORMAT to en_US
-04:58:50.041 [main] [INFO ] qupath.lib.gui.prefs.PathPrefs - Setting Locale for DISPLAY to en_US
-04:58:50.096 [main] [INFO ] qupath.lib.common.ThreadTools - Setting parallelism to 15
-04:58:50.118 [main] [INFO ] qupath.ScriptCommand - Setting tile cache size to 6044.00 MB (25.0% max memory)
-04:58:50.325 [main] [INFO ] qupath.lib.scripting.QP - Initializing type adapters
-04:58:51.462 [main] [INFO ] q.l.i.s.b.BioFormatsServerOptions - Setting max Bio-Formats readers to 16
+05:27:07.648 [main] [INFO ] qupath.lib.gui.prefs.PathPrefs - Setting default Locale to en_US
+05:27:07.653 [main] [INFO ] qupath.lib.gui.prefs.PathPrefs - Setting Locale for FORMAT to en_US
+05:27:07.653 [main] [INFO ] qupath.lib.gui.prefs.PathPrefs - Setting Locale for DISPLAY to en_US
+05:27:07.711 [main] [INFO ] qupath.lib.common.ThreadTools - Setting parallelism to 15
+05:27:07.731 [main] [INFO ] qupath.ScriptCommand - Setting tile cache size to 6044.00 MB (25.0% max memory)
+05:27:07.939 [main] [INFO ] qupath.lib.scripting.QP - Initializing type adapters
+05:27:09.123 [main] [INFO ] q.l.i.s.b.BioFormatsServerOptions - Setting max Bio-Formats readers to 16
 [PASS] GR-P2-01: image size 2177 x 1683
+[PASS] GR-P2-07: stain vectors estimated on Fig2B (brightest pixels 255 255 255; Hematoxylin 15.3 deg from default, DAB 10.4 deg from default)
 [PASS] GR-P2-02: 3 regions added
-04:58:59.235 [task-runner-1-1] [INFO ] q.lib.plugins.DetectionPluginTools - 1452 nuclei detected (processing time: 4.21 seconds)
-04:58:59.236 [main] [INFO ] q.l.p.CommandLineTaskRunner$CommandLineProgressMonitor - 1452 nuclei detected (33%)
-04:58:59.256 [task-runner-1-2] [INFO ] q.lib.plugins.DetectionPluginTools - 1559 nuclei detected (processing time: 4.23 seconds)
-04:58:59.256 [main] [INFO ] q.l.p.CommandLineTaskRunner$CommandLineProgressMonitor - 1559 nuclei detected (67%)
-04:58:59.257 [task-runner-1-3] [INFO ] q.lib.plugins.DetectionPluginTools - 1659 nuclei detected (processing time: 4.23 seconds)
-04:58:59.258 [main] [INFO ] q.l.p.CommandLineTaskRunner$CommandLineProgressMonitor - 1659 nuclei detected (100%)
-04:58:59.258 [main] [INFO ] q.l.p.CommandLineTaskRunner$CommandLineProgressMonitor - Processing complete in 4.24 seconds
-04:58:59.258 [main] [INFO ] q.l.p.CommandLineTaskRunner$CommandLineProgressMonitor - 
-  Fig2B: 1452 cells
-  Fig2C: 1559 cells
-  Fig2D: 1659 cells
-[PASS] GR-P2-03: at least 30 cells in every region (4670 in total)
+05:27:18.362 [task-runner-1-1] [INFO ] q.lib.plugins.DetectionPluginTools - 1437 nuclei detected (processing time: 3.28 seconds)
+05:27:18.363 [main] [INFO ] q.l.p.CommandLineTaskRunner$CommandLineProgressMonitor - 1437 nuclei detected (33%)
+05:27:18.387 [task-runner-1-2] [INFO ] q.lib.plugins.DetectionPluginTools - 1625 nuclei detected (processing time: 3.30 seconds)
+05:27:18.388 [main] [INFO ] q.l.p.CommandLineTaskRunner$CommandLineProgressMonitor - 1625 nuclei detected (67%)
+05:27:18.401 [task-runner-1-3] [INFO ] q.lib.plugins.DetectionPluginTools - 1731 nuclei detected (processing time: 3.32 seconds)
+05:27:18.401 [main] [INFO ] q.l.p.CommandLineTaskRunner$CommandLineProgressMonitor - 1731 nuclei detected (100%)
+05:27:18.401 [main] [INFO ] q.l.p.CommandLineTaskRunner$CommandLineProgressMonitor - Processing complete in 3.32 seconds
+05:27:18.401 [main] [INFO ] q.l.p.CommandLineTaskRunner$CommandLineProgressMonitor - 
+  Fig2B: 1437 cells
+  Fig2C: 1625 cells
+  Fig2D: 1731 cells
+[PASS] GR-P2-03: at least 30 cells in every region (4793 in total)
 [PASS] GR-P2-04: DAB and haematoxylin measurements present
 [PASS] GR-P2-05: tables written to C:/Users/Wong/Desktop/UK_applications_Dec2026/Imperial_3/QuPath_TRPM4_IHC/Part2_QuPath
-[PASS] GR-P2-06: Fig2 cell table written (4670 cells)
+[PASS] GR-P2-06: Fig2 cell table written (4793 cells)
 ---- Fig4 ----
 WARNING: Unknown module: javafx.graphics specified to --add-opens
 WARNING: Unknown module: javafx.base specified to --add-opens
 WARNING: Unknown module: javafx.web specified to --enable-native-access
 WARNING: Unknown module: javafx.graphics specified to --enable-native-access
 WARNING: Unknown module: javafx.media specified to --enable-native-access
-04:59:02.475 [main] [INFO ] qupath.lib.gui.prefs.PathPrefs - Setting default Locale to en_US
-04:59:02.480 [main] [INFO ] qupath.lib.gui.prefs.PathPrefs - Setting Locale for FORMAT to en_US
-04:59:02.480 [main] [INFO ] qupath.lib.gui.prefs.PathPrefs - Setting Locale for DISPLAY to en_US
-04:59:02.532 [main] [INFO ] qupath.lib.common.ThreadTools - Setting parallelism to 15
-04:59:02.547 [main] [INFO ] qupath.ScriptCommand - Setting tile cache size to 6044.00 MB (25.0% max memory)
-04:59:02.741 [main] [INFO ] qupath.lib.scripting.QP - Initializing type adapters
-04:59:03.878 [main] [INFO ] q.l.i.s.b.BioFormatsServerOptions - Setting max Bio-Formats readers to 16
+05:27:21.035 [main] [INFO ] qupath.lib.gui.prefs.PathPrefs - Setting default Locale to en_US
+05:27:21.038 [main] [INFO ] qupath.lib.gui.prefs.PathPrefs - Setting Locale for FORMAT to en_US
+05:27:21.038 [main] [INFO ] qupath.lib.gui.prefs.PathPrefs - Setting Locale for DISPLAY to en_US
+05:27:21.080 [main] [INFO ] qupath.lib.common.ThreadTools - Setting parallelism to 15
+05:27:21.096 [main] [INFO ] qupath.ScriptCommand - Setting tile cache size to 6044.00 MB (25.0% max memory)
+05:27:21.258 [main] [INFO ] qupath.lib.scripting.QP - Initializing type adapters
+05:27:22.125 [main] [INFO ] q.l.i.s.b.BioFormatsServerOptions - Setting max Bio-Formats readers to 16
 [PASS] GR-P2-01: image size 2100 x 2149
+[PASS] GR-P2-07: stain vectors estimated on Fig4A (brightest pixels 255 255 255; Hematoxylin 14.7 deg from default, DAB 7.6 deg from default)
 [PASS] GR-P2-02: 12 regions added
-04:59:09.390 [task-runner-1-10] [INFO ] q.lib.plugins.DetectionPluginTools - 166 nuclei detected (processing time: 2.01 seconds)
-04:59:09.391 [main] [INFO ] q.l.p.CommandLineTaskRunner$CommandLineProgressMonitor - 166 nuclei detected (8%)
-04:59:09.473 [task-runner-1-7] [INFO ] q.lib.plugins.DetectionPluginTools - 192 nuclei detected (processing time: 2.09 seconds)
-04:59:09.477 [main] [INFO ] q.l.p.CommandLineTaskRunner$CommandLineProgressMonitor - 192 nuclei detected (17%)
-04:59:09.485 [task-runner-1-3] [INFO ] q.lib.plugins.DetectionPluginTools - 135 nuclei detected (processing time: 2.11 seconds)
-04:59:09.486 [main] [INFO ] q.l.p.CommandLineTaskRunner$CommandLineProgressMonitor - 135 nuclei detected (25%)
-04:59:09.486 [task-runner-1-6] [INFO ] q.lib.plugins.DetectionPluginTools - 191 nuclei detected (processing time: 2.11 seconds)
-04:59:09.486 [main] [INFO ] q.l.p.CommandLineTaskRunner$CommandLineProgressMonitor - 191 nuclei detected (33%)
-04:59:09.495 [task-runner-1-2] [INFO ] q.lib.plugins.DetectionPluginTools - 195 nuclei detected (processing time: 2.12 seconds)
-04:59:09.496 [main] [INFO ] q.l.p.CommandLineTaskRunner$CommandLineProgressMonitor - 195 nuclei detected (42%)
-04:59:09.498 [task-runner-1-11] [INFO ] q.lib.plugins.DetectionPluginTools - 185 nuclei detected (processing time: 2.12 seconds)
-04:59:09.498 [main] [INFO ] q.l.p.CommandLineTaskRunner$CommandLineProgressMonitor - 185 nuclei detected (50%)
-04:59:09.499 [task-runner-1-8] [INFO ] q.lib.plugins.DetectionPluginTools - 230 nuclei detected (processing time: 2.12 seconds)
-04:59:09.499 [main] [INFO ] q.l.p.CommandLineTaskRunner$CommandLineProgressMonitor - 230 nuclei detected (58%)
-04:59:09.501 [task-runner-1-1] [INFO ] q.lib.plugins.DetectionPluginTools - 206 nuclei detected (processing time: 2.12 seconds)
-04:59:09.503 [main] [INFO ] q.l.p.CommandLineTaskRunner$CommandLineProgressMonitor - 206 nuclei detected (67%)
-04:59:09.503 [task-runner-1-9] [INFO ] q.lib.plugins.DetectionPluginTools - 234 nuclei detected (processing time: 2.12 seconds)
-04:59:09.503 [main] [INFO ] q.l.p.CommandLineTaskRunner$CommandLineProgressMonitor - 234 nuclei detected (75%)
-04:59:09.537 [task-runner-1-4] [INFO ] q.lib.plugins.DetectionPluginTools - 178 nuclei detected (processing time: 2.16 seconds)
-04:59:09.538 [main] [INFO ] q.l.p.CommandLineTaskRunner$CommandLineProgressMonitor - 178 nuclei detected (83%)
-04:59:09.540 [task-runner-1-12] [INFO ] q.lib.plugins.DetectionPluginTools - 262 nuclei detected (processing time: 2.16 seconds)
-04:59:09.540 [main] [INFO ] q.l.p.CommandLineTaskRunner$CommandLineProgressMonitor - 262 nuclei detected (92%)
-04:59:09.548 [task-runner-1-5] [INFO ] q.lib.plugins.DetectionPluginTools - 217 nuclei detected (processing time: 2.17 seconds)
-04:59:09.549 [main] [INFO ] q.l.p.CommandLineTaskRunner$CommandLineProgressMonitor - 217 nuclei detected (100%)
-04:59:09.549 [main] [INFO ] q.l.p.CommandLineTaskRunner$CommandLineProgressMonitor - Processing complete in 2.17 seconds
-04:59:09.549 [main] [INFO ] q.l.p.CommandLineTaskRunner$CommandLineProgressMonitor - 
-  Fig4A: 206 cells
-  Fig4B: 195 cells
+05:27:28.153 [task-runner-1-6] [INFO ] q.lib.plugins.DetectionPluginTools - 195 nuclei detected (processing time: 1.43 seconds)
+05:27:28.175 [task-runner-1-7] [INFO ] q.lib.plugins.DetectionPluginTools - 191 nuclei detected (processing time: 1.45 seconds)
+05:27:28.186 [main] [INFO ] q.l.p.CommandLineTaskRunner$CommandLineProgressMonitor - 195 nuclei detected (8%)
+05:27:28.186 [main] [INFO ] q.l.p.CommandLineTaskRunner$CommandLineProgressMonitor - 191 nuclei detected (17%)
+05:27:28.218 [task-runner-1-1] [INFO ] q.lib.plugins.DetectionPluginTools - 219 nuclei detected (processing time: 1.50 seconds)
+05:27:28.238 [main] [INFO ] q.l.p.CommandLineTaskRunner$CommandLineProgressMonitor - 219 nuclei detected (25%)
+05:27:28.249 [task-runner-1-10] [INFO ] q.lib.plugins.DetectionPluginTools - 159 nuclei detected (processing time: 1.52 seconds)
+05:27:28.250 [task-runner-1-3] [INFO ] q.lib.plugins.DetectionPluginTools - 135 nuclei detected (processing time: 1.53 seconds)
+05:27:28.253 [main] [INFO ] q.l.p.CommandLineTaskRunner$CommandLineProgressMonitor - 159 nuclei detected (33%)
+05:27:28.253 [main] [INFO ] q.l.p.CommandLineTaskRunner$CommandLineProgressMonitor - 135 nuclei detected (42%)
+05:27:28.257 [task-runner-1-9] [INFO ] q.lib.plugins.DetectionPluginTools - 246 nuclei detected (processing time: 1.53 seconds)
+05:27:28.258 [main] [INFO ] q.l.p.CommandLineTaskRunner$CommandLineProgressMonitor - 246 nuclei detected (50%)
+05:27:28.267 [task-runner-1-8] [INFO ] q.lib.plugins.DetectionPluginTools - 233 nuclei detected (processing time: 1.54 seconds)
+05:27:28.267 [main] [INFO ] q.l.p.CommandLineTaskRunner$CommandLineProgressMonitor - 233 nuclei detected (58%)
+05:27:28.279 [task-runner-1-12] [INFO ] q.lib.plugins.DetectionPluginTools - 251 nuclei detected (processing time: 1.55 seconds)
+05:27:28.280 [main] [INFO ] q.l.p.CommandLineTaskRunner$CommandLineProgressMonitor - 251 nuclei detected (67%)
+05:27:28.286 [task-runner-1-5] [INFO ] q.lib.plugins.DetectionPluginTools - 220 nuclei detected (processing time: 1.56 seconds)
+05:27:28.287 [main] [INFO ] q.l.p.CommandLineTaskRunner$CommandLineProgressMonitor - 220 nuclei detected (75%)
+05:27:28.292 [task-runner-1-4] [INFO ] q.lib.plugins.DetectionPluginTools - 171 nuclei detected (processing time: 1.57 seconds)
+05:27:28.292 [main] [INFO ] q.l.p.CommandLineTaskRunner$CommandLineProgressMonitor - 171 nuclei detected (83%)
+05:27:28.297 [task-runner-1-2] [INFO ] q.lib.plugins.DetectionPluginTools - 196 nuclei detected (processing time: 1.58 seconds)
+05:27:28.298 [main] [INFO ] q.l.p.CommandLineTaskRunner$CommandLineProgressMonitor - 196 nuclei detected (92%)
+05:27:28.307 [task-runner-1-11] [INFO ] q.lib.plugins.DetectionPluginTools - 190 nuclei detected (processing time: 1.58 seconds)
+05:27:28.307 [main] [INFO ] q.l.p.CommandLineTaskRunner$CommandLineProgressMonitor - 190 nuclei detected (100%)
+05:27:28.307 [main] [INFO ] q.l.p.CommandLineTaskRunner$CommandLineProgressMonitor - Processing complete in 1.59 seconds
+05:27:28.307 [main] [INFO ] q.l.p.CommandLineTaskRunner$CommandLineProgressMonitor - 
+  Fig4A: 219 cells
+  Fig4B: 196 cells
   Fig4C: 135 cells
-  Fig4D: 178 cells
-  Fig4E: 217 cells
-  Fig4F: 191 cells
-  Fig4G: 192 cells
-  Fig4H: 230 cells
-  Fig4I: 234 cells
-  Fig4J: 166 cells
-  Fig4K: 185 cells
-  Fig4L: 262 cells
-[PASS] GR-P2-03: at least 30 cells in every region (2391 in total)
+  Fig4D: 171 cells
+  Fig4E: 220 cells
+  Fig4F: 195 cells
+  Fig4G: 191 cells
+  Fig4H: 233 cells
+  Fig4I: 246 cells
+  Fig4J: 159 cells
+  Fig4K: 190 cells
+  Fig4L: 251 cells
+[PASS] GR-P2-03: at least 30 cells in every region (2406 in total)
 [PASS] GR-P2-04: DAB and haematoxylin measurements present
 [PASS] GR-P2-05: tables written to C:/Users/Wong/Desktop/UK_applications_Dec2026/Imperial_3/QuPath_TRPM4_IHC/Part2_QuPath
-[PASS] GR-P2-06: Fig4 cell table written (2391 cells)
+[PASS] GR-P2-06: Fig4 cell table written (2406 cells)
 Done. Next: python3 Part3_Agreement_code.py

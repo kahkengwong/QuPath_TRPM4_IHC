@@ -2,9 +2,10 @@ code	status	message
 GR-P4-01	PASS	Part 1 regions, Part 3 workbook, and both images found
 GR-P4-02	PASS	cell counts match the Part 3 panel table for 15/15 panels; 0 positive calls disagree with the threshold
 GR-P4-03	PASS	5 close-ups drawn (Fig2B, Fig4B, Fig4D, Fig4H, Fig4K)
-GR-P4-04	PASS	Bland-Altman values at the calibrated threshold match Part 3 (largest gap 3.55e-15)
-GR-P4-05	PASS	mixed models converged on 1153 positive cells in 9 panels
+GR-P4-04	PASS	Bland-Altman values at the calibrated threshold match Part 3 (largest gap 7.11e-15)
+GR-P4-05	PASS	mixed models converged on 1116 positive cells in 9 panels
 GR-P4-06	PASS	1260 arrangements, observed arrangement found 1 time(s); exact one-sided permutation p = 0.0008
-GR-P4-07	PASS	planted slope 0.05: mean estimate 0.0503, 95% CI covered it in 38/40 data sets
-GR-P4-08	PASS	null simulations (no grade effect): p < 0.05 in 2/40 for the mixed model and 31/40 for cell-level OLS (reported as observed)
-# 8 PASS / 0 WARN / 0 FAIL
+GR-P4-07	PASS	all-cell mixed model (1856 cells): slope 0.0528 per grade (95% CI 0.0137 to 0.0918), exact permutation p = 0.0040
+GR-P4-08	PASS	planted slope 0.05: mean estimate 0.0491, 95% CI covered it in 39/40 data sets
+GR-P4-09	PASS	null simulations (no grade effect): p < 0.05 in 5/40 for the mixed model and 31/40 for cell-level OLS (reported as observed)
+# 9 PASS / 0 WARN / 0 FAIL

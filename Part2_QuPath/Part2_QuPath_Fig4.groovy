@@ -7,6 +7,8 @@
 import qupath.lib.objects.PathObjects
 import qupath.lib.roi.ROIs
 import qupath.lib.regions.ImagePlane
+import qupath.lib.regions.RegionRequest
+import qupath.lib.analysis.algorithms.EstimateStainVectors
 
 def OUT_DIR = "C:/Users/Wong/Desktop/UK_applications_Dec2026/Imperial_3/QuPath_TRPM4_IHC/Part2_QuPath"
 def TAG = "Fig4"
@@ -22,6 +24,37 @@ setImageType('BRIGHTFIELD_H_DAB')
 setColorDeconvolutionStains('{"Name" : "H-DAB default", "Stain 1" : "Hematoxylin", "Values 1" : "0.65111 0.70119 0.29049", "Stain 2" : "DAB", "Values 2" : "0.26917 0.56824 0.77759", "Background" : " 255 255 255"}')
 setPixelSizeMicrons(0.30181, 0.30181)
 removeAllObjects()
+
+// stain vectors and background estimated on the positive-control panel
+def EST = ["Fig4A", 8, 8, 674, 441]
+def img = server.readRegion(RegionRequest.createInstance(server.getPath(), 1.0,
+                            EST[1] as int, EST[2] as int, EST[3] as int, EST[4] as int))
+def rgb = img.getRGB(0, 0, img.getWidth(), img.getHeight(), null, 0, img.getWidth())
+def bright = (0..2).collect { ch -> def v = rgb.collect { (it >> (16 - 8 * ch)) & 0xff }.sort()
+                                     v[(int) Math.floor(0.999 * (v.size() - 1))] }
+if (bright.any { it < 240 })
+    throw new RuntimeException("FAIL GR-P2-07: brightest pixels " + bright + " are not near white")
+def bg = [255, 255, 255]
+def s0 = getCurrentImageData().getColorDeconvolutionStains()
+def st = EstimateStainVectors.estimateStains(img, s0, 0.05, 1.0, 1.0, true)
+def angle = { a, b -> Math.toDegrees(Math.acos(Math.min(1.0d, (0..2).sum { a[it] * b[it] } as double))) }
+def rows = []
+for (k in [1, 2]) {
+    def v = st.getStain(k).getArray()
+    def v0 = s0.getStain(k).getArray()
+    def ang = angle(v, v0)
+    rows << [st.getStain(k).getName(), v[0], v[1], v[2], ang]
+    if (ang > 30)
+        throw new RuntimeException("FAIL GR-P2-07: " + st.getStain(k).getName() +
+                                   " vector is " + String.format("%.1f", ang) + " degrees from the default")
+}
+getCurrentImageData().setColorDeconvolutionStains(st)
+new File(OUT_DIR + "/Part2_QuPath_" + TAG + "_stains.tsv").withWriter("UTF-8") { w ->
+    w.println("stain\tr\tg\tb\tdegrees_from_default\testimated_on\tbackground_rgb\tbrightest_rgb_p99.9")
+    for (r in rows) w.println((r + [EST[0], bg.join(" "), bright.join(" ")]).join("\t"))
+}
+println "[PASS] GR-P2-07: stain vectors estimated on " + EST[0] + " (brightest pixels " + bright.join(" ") + "; " +
+        rows.collect { it[0] + " " + String.format("%.1f", it[4]) + " deg from default" }.join(", ") + ")"
 
 def plane = ImagePlane.getDefaultPlane()
 def regions = [

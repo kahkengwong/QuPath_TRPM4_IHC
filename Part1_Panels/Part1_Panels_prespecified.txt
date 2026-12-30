@@ -1,7 +1,7 @@
-Written 2026-12-31 04:58, before QuPath was run.
+Written 2026-12-31 05:27, before QuPath was run.
 
 Settings fixed before analysis
-- QuPath default H-DAB stain vectors, background 255 255 255.
+- Stain vectors estimated by QuPath on the positive-control panel of each figure (Fig2B, Fig4A), starting from the H-DAB defaults; background 255 255 255.
 - Positive cell detection as in Part1_Panels_regions.xlsx (score compartment Cell: DAB OD mean).
 - Positivity threshold = 99th percentile of Cell: DAB OD mean over all cells in the two negative controls (Fig4B, Fig4C).
 

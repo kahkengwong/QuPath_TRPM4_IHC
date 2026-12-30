@@ -1,11 +1,12 @@
 code	status	message
-GR-P3-01	PASS	7061 cells read from 15 regions
+GR-P3-01	PASS	7199 cells read from 15 regions
 GR-P3-02	PASS	every region in Part 1 has cells, and no others appear
 GR-P3-03	PASS	0.00% of cells lack Cell: DAB OD mean
 GR-P3-04	PASS	0.00% of cells lie outside their region polygon (QuPath assignment check)
 GR-P3-05	PASS	11 cells under green arrows left out
 GR-P3-06	PASS	reading 1, leave-one-out on the negative controls: Fig4C scored with the Fig4B threshold = 1.5% positive; Fig4B scored with the Fig4C threshold = 1.0% positive (limit 5%)
 GR-P3-07	PASS	planted control: 40% positive cells planted, 40.5% recovered (seed 731905)
-GR-P3-08	PASS	reading 2, positive controls: lowest 46.7% against highest negative control 1.5%
+GR-P3-11	PASS	threshold 95% bootstrap CI 0.0898 to 0.1221 (2000 resamples, seed 874032); point estimate 0.1047
+GR-P3-08	PASS	reading 2, positive controls: lowest 48.2% against highest negative control 1.5%
 GR-P3-10	PASS	agreement computed for 9 test panels (reported as observed; readings 1 and 2 met)
-# 9 PASS / 0 WARN / 0 FAIL
+# 10 PASS / 0 WARN / 0 FAIL

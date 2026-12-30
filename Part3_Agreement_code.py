@@ -12,6 +12,7 @@
 #           Part3_Agreement/Part3_Agreement_DABhist.svg / .png
 #           Part3_Agreement/Part3_Agreement_cellmaps.svg / .png
 #           Part3_Agreement/Part3_Agreement_log.txt, _guardrails.txt
+#           (input also read: Part2_QuPath/Part2_QuPath_<fig>_stains.tsv)
 # =============================================================================
 
 import os
@@ -40,6 +41,9 @@ POS = ["Fig4A", "Fig2B"]                 # positive controls
 TEST = [f"Fig4{x}" for x in "DEFGHIJKL"] # panels with manual scores
 CAL_PCTL = 99.0                          # percentile of negative-control cells
 LOO_MAX_FP = 5.0                         # reading 1: max % positive, leave-one-out
+N_BOOT = 2000                            # bootstrap resamples for the threshold CI
+SEED_BOOT = 874032                       # drawn at random before the first run
+J_TEXT_PCT = 50                          # Fig 4J frequency in the Results text
 DEFAULT_TIERS = (0.2, 0.4, 0.6)          # QuPath default 1+/2+/3+ thresholds
 INTENSITY_RANK = {"Weak": 1, "Moderate": 2, "Strong": 3}
 COL_POS, COL_NEG, COL_TEST = "#00A651", "#7B3FA0", "#555555"
@@ -185,6 +189,26 @@ guard("GR-P3-07", status, f"planted control: {expected_pct:.0f}% positive cells 
       f"{planted_pct:.1f}% recovered (seed 731905)")
 stop_if_failed()
 
+# bootstrap CI of the threshold, resampling cells within each negative control
+rng_b = np.random.default_rng(seed=SEED_BOOT)
+boot = np.array([np.percentile(np.concatenate([rng_b.choice(v, size=len(v), replace=True)
+                                               for v in neg_vals.values()]), CAL_PCTL)
+                 for _ in range(N_BOOT)])
+t_lo, t_hi = (float(x) for x in np.percentile(boot, [2.5, 97.5]))
+status = "PASS" if t_lo <= t_cal <= t_hi else "FAIL"
+guard("GR-P3-11", status, f"threshold 95% bootstrap CI {t_lo:.4f} to {t_hi:.4f} "
+      f"({N_BOOT} resamples, seed {SEED_BOOT}); point estimate {t_cal:.4f}")
+stop_if_failed()
+stain_rows = []
+for tag in ("Fig2", "Fig4"):
+    f = os.path.join(IN2, f"Part2_QuPath_{tag}_stains.tsv")
+    if os.path.exists(f):
+        stain_rows.append(pd.read_csv(f, sep="\t").assign(figure=tag))
+stains_df = pd.concat(stain_rows, ignore_index=True) if stain_rows else pd.DataFrame()
+if len(stains_df):
+    log("Stain vectors used: " + "; ".join(
+        f"{r.figure} {r.stain} ({r.r:.3f}, {r.g:.3f}, {r.b:.3f})" for r in stains_df.itertuples()))
+
 # ---------------------------------------------------------------- per-region scores
 t1, t2, t3 = DEFAULT_TIERS
 rows = []
@@ -196,6 +220,8 @@ for name, g in cells.groupby("name"):
     p3 = (v > t3).mean()
     rows.append(dict(name=name, n_cells=len(v),
                      positive_pct=100 * pos.mean(),
+                     positive_pct_t_lo=100 * (v > t_lo).mean(),
+                     positive_pct_t_hi=100 * (v > t_hi).mean(),
                      positive_pct_default=100 * (v > t1).mean(),
                      mean_dab_all=v.mean(),
                      mean_dab_positive=v[pos].mean() if pos.any() else np.nan,
@@ -250,21 +276,48 @@ def jt_exact(values, ranks):
     return obs, count / total, total
 
 
+def spearman_exact(x, y):
+    rx, ry = stats.rankdata(x), stats.rankdata(y)
+    obs = float(np.corrcoef(rx, ry)[0, 1])
+    perms = np.array(list(itertools.permutations(range(len(ry)))))
+    ryp = ry[perms]
+    a = rx - rx.mean()
+    b = ryp - ryp.mean(axis=1, keepdims=True)
+    r = (b @ a) / (np.sqrt((a ** 2).sum()) * np.sqrt((b ** 2).sum(axis=1)))
+    return obs, float(np.mean(np.abs(r) >= abs(obs) - 1e-12))
+
+
 test = panels[panels.name.isin(TEST)].copy()
 if len(test) != len(TEST):
     guard("GR-P3-09", "FAIL", f"{len(test)} of {len(TEST)} test panels present")
 stop_if_failed()
-rho, p_rho = stats.spearmanr(test.positive_pct, test.manual_frequency_pct)
-rho_d, p_rho_d = stats.spearmanr(test.positive_pct_default, test.manual_frequency_pct)
+rho, p_rho = spearman_exact(test.positive_pct, test.manual_frequency_pct)
+rho_d, p_rho_d = spearman_exact(test.positive_pct_default, test.manual_frequency_pct)
+rho_lo, p_lo = spearman_exact(test.positive_pct_t_lo, test.manual_frequency_pct)
+rho_hi, p_hi = spearman_exact(test.positive_pct_t_hi, test.manual_frequency_pct)
+man_j = test.manual_frequency_pct.where(test.name != "Fig4J", J_TEXT_PCT)
+rho_j, p_j = spearman_exact(test.positive_pct, man_j)
+rho_jd, p_jd = spearman_exact(test.positive_pct_default, man_j)
+tv = cells.loc[cells.name.isin(TEST), "cell_dab_od_mean"]
+between = 100 * float(((tv > t_cal) & (tv <= t1)).mean())
+log(f"Test-panel cells between the calibrated threshold and {t1}: {between:.1f}%")
 diff = test.positive_pct - test.manual_frequency_pct
 ba_mean, ba_sd = float(diff.mean()), float(diff.std(ddof=1))
-rho_i, p_rho_i = stats.spearmanr(test.mean_dab_positive, test.intensity_rank)
+rho_i, p_rho_i = spearman_exact(test.mean_dab_positive, test.intensity_rank)
 jt_obs, jt_p, jt_n = jt_exact(test.mean_dab_positive, test.intensity_rank)
 agree = pd.DataFrame([
-    dict(measure="Spearman rho, QuPath positive % (calibrated) vs manual frequency",
-         n=len(test), value=rho, p=p_rho),
+    dict(measure="Spearman rho, QuPath positive % (calibrated) vs manual frequency "
+                 "(exact two-sided permutation p)", n=len(test), value=rho, p=p_rho),
     dict(measure="Spearman rho, QuPath positive % (default 0.2) vs manual frequency",
          n=len(test), value=rho_d, p=p_rho_d),
+    dict(measure="Spearman rho at the lower bootstrap threshold vs manual frequency",
+         n=len(test), value=rho_lo, p=p_lo),
+    dict(measure="Spearman rho at the upper bootstrap threshold vs manual frequency",
+         n=len(test), value=rho_hi, p=p_hi),
+    dict(measure=f"Spearman rho (calibrated), Fig 4J set to {J_TEXT_PCT}%",
+         n=len(test), value=rho_j, p=p_j),
+    dict(measure=f"Spearman rho (default 0.2), Fig 4J set to {J_TEXT_PCT}%",
+         n=len(test), value=rho_jd, p=p_jd),
     dict(measure="Mean difference, QuPath minus manual frequency (percentage points)",
          n=len(test), value=ba_mean, p=np.nan),
     dict(measure="Lower 95% limit of agreement", n=len(test),
@@ -346,6 +399,7 @@ for lab, g, col in groups:
     ax.stairs(h, bins, color=col, alpha=0.25, fill=True)
     hist_rows += [dict(group=lab, bin_left=bins[i], bin_right=bins[i + 1], density=h[i])
                   for i in range(len(h))]
+ax.axvspan(t_lo, t_hi, color="black", alpha=0.15, lw=0, label="Threshold 95% CI")
 ax.axvline(t_cal, color="black", ls="--", lw=1.2, label=f"Calibrated threshold {t_cal:.3f}")
 ax.axvline(t1, color="#999999", ls=":", lw=1.2, label=f"QuPath default {t1}")
 ax.set_xlabel("Cell: DAB OD mean")
@@ -389,7 +443,12 @@ calib = pd.DataFrame([dict(item="calibration percentile", value=CAL_PCTL),
                       dict(item="QuPath default thresholds 1+/2+/3+",
                            value=" / ".join(map(str, DEFAULT_TIERS))),
                       dict(item="planted positive % expected", value=expected_pct),
-                      dict(item="planted positive % recovered", value=planted_pct)])
+                      dict(item="planted positive % recovered", value=planted_pct),
+                      dict(item="threshold 95% bootstrap CI lower", value=t_lo),
+                      dict(item="threshold 95% bootstrap CI upper", value=t_hi),
+                      dict(item="bootstrap resamples and seed", value=f"{N_BOOT}, {SEED_BOOT}"),
+                      dict(item=f"test-panel cells between calibrated threshold and {t1} (%)",
+                           value=between)])
 controls = pd.DataFrame([
     dict(reading="1) negative controls, leave-one-out, <= 5% positive", met=reading1,
          detail="; ".join(f"{r.scored} {r.positive_pct:.1f}%" for r in loo.itertuples())),
@@ -397,7 +456,8 @@ controls = pd.DataFrame([
          detail=f"lowest positive control {posmin:.1f}%, highest negative {negmax:.1f}%")])
 with pd.ExcelWriter(os.path.join(OUT, "Part3_Agreement_results.xlsx"), engine="openpyxl") as xw:
     for name, df in [("Panels", panels), ("Agreement", agree), ("Controls", controls),
-                     ("Calibration", calib), ("Leave_one_out", loo),
+                     ("Calibration", calib), ("Leave_one_out", loo), ("Stains", stains_df),
+                     ("Bootstrap_thresholds", pd.DataFrame(dict(threshold=boot))),
                      ("Scatter_data", scatter_data), ("Intensity_data", intensity_data),
                      ("DABhist_data", hist_data), ("Cells", cells_out)]:
         df.to_excel(xw, sheet_name=name, index=False)

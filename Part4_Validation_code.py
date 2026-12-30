@@ -165,6 +165,7 @@ for nm in CLOSEUPS:
 close_df = pd.concat(close_rows)
 guard("GR-P4-03", "PASS", f"{len(CLOSEUPS)} close-ups drawn ({', '.join(CLOSEUPS)})")
 
+
 # ---------------------------------------------------------------- Bland-Altman
 test = panels.loc[TEST].copy()
 ba_rows, ba_sum = [], []
@@ -267,6 +268,27 @@ guard("GR-P4-06", "PASS" if (len(arrangements) == 1260 and n_obs == 1) else "FAI
       f"exact one-sided permutation p = {perm_p:.4f}")
 stop_if_failed()
 
+# sensitivity: all cells in the tumour panels, not only QuPath-positive cells
+da = cells[cells.name.isin(TEST)].copy()
+da["rank"] = da.name.map(test.manual_intensity.map(INTENSITY_RANK))
+da["dab"] = da.cell_dab_od_mean
+ma = fit_lmm(da)
+slope_a = float(ma.params["rank"])
+ci_a = ma.conf_int().loc["rank"].astype(float).tolist()
+log(f"Permutation test, all cells: refitting the mixed model for {len(arrangements)} arrangements")
+perm_a, t0, last = [], time.time(), time.time()
+for k, a in enumerate(arrangements, 1):
+    perm_a.append(float(fit_lmm(da.assign(rank=da.name.map(dict(zip(names, a))))).params["rank"]))
+    if time.time() - last > 30 or k == len(arrangements):
+        log(f"  {k}/{len(arrangements)} arrangements done ({time.time() - t0:.0f} s)")
+        last = time.time()
+perm_a = np.array(perm_a)
+perm_p_a = float(np.mean(perm_a >= slope_a - 1e-12))
+guard("GR-P4-07", "PASS" if ma.converged else "FAIL",
+      f"all-cell mixed model ({len(da)} cells): slope {slope_a:.4f} per grade "
+      f"(95% CI {ci_a[0]:.4f} to {ci_a[1]:.4f}), exact permutation p = {perm_p_a:.4f}")
+stop_if_failed()
+
 # simulation controls with the observed panel sizes and variance components
 sizes = d.groupby("name").size().reindex(names).to_numpy()
 rank_cells = np.repeat(obs_ranks, sizes)
@@ -295,13 +317,13 @@ sims = pd.DataFrame(sim_rows)
 pl = sims[sims.simulation == "planted"]
 cover = int(((pl.lmm_ci_low <= PLANT_SLOPE) & (pl.lmm_ci_high >= PLANT_SLOPE)).sum())
 rel_bias = abs(pl.lmm_slope.mean() - PLANT_SLOPE) / PLANT_SLOPE
-guard("GR-P4-07", "PASS" if (cover >= 0.75 * N_SIM and rel_bias <= 0.20) else "FAIL",
+guard("GR-P4-08", "PASS" if (cover >= 0.75 * N_SIM and rel_bias <= 0.20) else "FAIL",
       f"planted slope {PLANT_SLOPE}: mean estimate {pl.lmm_slope.mean():.4f}, "
       f"95% CI covered it in {cover}/{N_SIM} data sets")
 nu = sims[sims.simulation == "null"]
 fp_lmm = int((nu.lmm_p < 0.05).sum())
 fp_ols = int((nu.ols_p < 0.05).sum())
-guard("GR-P4-08", "PASS" if fp_lmm <= 0.15 * N_SIM else "WARN",
+guard("GR-P4-09", "PASS" if fp_lmm <= 0.15 * N_SIM else "WARN",
       f"null simulations (no grade effect): p < 0.05 in {fp_lmm}/{N_SIM} for the mixed model "
       f"and {fp_ols}/{N_SIM} for cell-level OLS (reported as observed)")
 stop_if_failed()
@@ -371,10 +393,16 @@ mm_sum = pd.DataFrame([
     dict(item="planted control: CI coverage", value=f"{cover}/{N_SIM}"),
     dict(item="null control: mixed model p < 0.05", value=f"{fp_lmm}/{N_SIM}"),
     dict(item="null control: cell-level OLS p < 0.05", value=f"{fp_ols}/{N_SIM}"),
-    dict(item="seeds (planted, null)", value=f"{SEED_PLANT}, {SEED_NULL}")])
+    dict(item="seeds (planted, null)", value=f"{SEED_PLANT}, {SEED_NULL}"),
+    dict(item="all-cell model: cells", value=len(da)),
+    dict(item="all-cell model: slope per grade", value=slope_a),
+    dict(item="all-cell model: slope 95% CI lower", value=ci_a[0]),
+    dict(item="all-cell model: slope 95% CI upper", value=ci_a[1]),
+    dict(item="all-cell model: exact one-sided permutation p", value=perm_p_a),
+    dict(item="smallest possible permutation p (1/1260)", value=1 / len(arrangements))])
 perm_df = pd.DataFrame(dict(arrangement=np.arange(1, len(arrangements) + 1),
                             **{n: [a[i] for a in arrangements] for i, n in enumerate(names)},
-                            lmm_slope=perm_slopes))
+                            lmm_slope=perm_slopes, lmm_slope_all_cells=perm_a))
 with pd.ExcelWriter(os.path.join(OUT, "Part4_Validation_results.xlsx"), engine="openpyxl") as xw:
     for name, df in [("MixedModel_summary", mm_sum), ("BlandAltman_summary", ba_sum),
                      ("BlandAltman_data", ba_data),

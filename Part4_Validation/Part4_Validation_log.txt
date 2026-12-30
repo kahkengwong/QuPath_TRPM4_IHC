@@ -1,7 +1,7 @@
-Part4_Validation_code.py  2026-12-31 04:59
+Part4_Validation_code.py  2026-12-31 05:44
 Part 4 was added after Part 3. Its results are reported as observed.
 [PASS] GR-P4-01: Part 1 regions, Part 3 workbook, and both images found
-Calibrated threshold from Part 3: 0.0592
+Calibrated threshold from Part 3: 0.1047
 [PASS] GR-P4-02: cell counts match the Part 3 panel table for 15/15 panels; 0 positive calls disagree with the threshold
 Figure written: Part4_Validation_closeup_Fig2B.svg / .png
 Figure written: Part4_Validation_closeup_Fig4B.svg / .png
@@ -9,21 +9,24 @@ Figure written: Part4_Validation_closeup_Fig4D.svg / .png
 Figure written: Part4_Validation_closeup_Fig4H.svg / .png
 Figure written: Part4_Validation_closeup_Fig4K.svg / .png
 [PASS] GR-P4-03: 5 close-ups drawn (Fig2B, Fig4B, Fig4D, Fig4H, Fig4K)
-[PASS] GR-P4-04: Bland-Altman values at the calibrated threshold match Part 3 (largest gap 3.55e-15)
-Bland-Altman, Calibrated threshold: mean difference -19.9 points, limits of agreement -59.6 to 19.7
-Bland-Altman, QuPath default 0.2: mean difference -65.8 points, limits of agreement -105.8 to -25.7
+[PASS] GR-P4-04: Bland-Altman values at the calibrated threshold match Part 3 (largest gap 7.11e-15)
+Bland-Altman, Calibrated threshold: mean difference -22.2 points, limits of agreement -61.4 to 17.0
+Bland-Altman, QuPath default 0.2: mean difference -60.4 points, limits of agreement -102.5 to -18.2
 Figure written: Part4_Validation_BlandAltman.svg / .png
-[PASS] GR-P4-05: mixed models converged on 1153 positive cells in 9 panels
-Mixed model: slope 0.0773 DAB OD per grade (95% CI 0.0215 to 0.1331), Wald p = 0.0066
-Share of DAB OD variance between panels (ICC, intercept-only model): 0.56
-Between-panel variance explained by intensity grade: 0.45
-Cell-level OLS, cells treated as independent: p = 4.85e-73
+[PASS] GR-P4-05: mixed models converged on 1116 positive cells in 9 panels
+Mixed model: slope 0.0731 DAB OD per grade (95% CI 0.0230 to 0.1232), Wald p = 0.0043
+Share of DAB OD variance between panels (ICC, intercept-only model): 0.54
+Between-panel variance explained by intensity grade: 0.48
+Cell-level OLS, cells treated as independent: p = 8.51e-73
 Permutation test: refitting the mixed model for 1260 arrangements
-  1244/1260 arrangements done (30 s)
   1260/1260 arrangements done (30 s)
 [PASS] GR-P4-06: 1260 arrangements, observed arrangement found 1 time(s); exact one-sided permutation p = 0.0008
-[PASS] GR-P4-07: planted slope 0.05: mean estimate 0.0503, 95% CI covered it in 38/40 data sets
-[PASS] GR-P4-08: null simulations (no grade effect): p < 0.05 in 2/40 for the mixed model and 31/40 for cell-level OLS (reported as observed)
+Permutation test, all cells: refitting the mixed model for 1260 arrangements
+  967/1260 arrangements done (30 s)
+  1260/1260 arrangements done (40 s)
+[PASS] GR-P4-07: all-cell mixed model (1856 cells): slope 0.0528 per grade (95% CI 0.0137 to 0.0918), exact permutation p = 0.0040
+[PASS] GR-P4-08: planted slope 0.05: mean estimate 0.0491, 95% CI covered it in 39/40 data sets
+[PASS] GR-P4-09: null simulations (no grade effect): p < 0.05 in 5/40 for the mixed model and 31/40 for cell-level OLS (reported as observed)
 Figure written: Part4_Validation_MixedModel.svg / .png
 Table written: Part4_Validation_results.xlsx
-Done: 8 PASS / 0 WARN / 0 FAIL
+Done: 9 PASS / 0 WARN / 0 FAIL

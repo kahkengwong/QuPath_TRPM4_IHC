@@ -1,37 +1,44 @@
-Part3_Agreement_code.py  2026-12-31 04:59
-[PASS] GR-P3-01: 7061 cells read from 15 regions
+Part3_Agreement_code.py  2026-12-31 05:31
+[PASS] GR-P3-01: 7199 cells read from 15 regions
 [PASS] GR-P3-02: every region in Part 1 has cells, and no others appear
 [PASS] GR-P3-03: 0.00% of cells lack Cell: DAB OD mean
 [PASS] GR-P3-04: 0.00% of cells lie outside their region polygon (QuPath assignment check)
 [PASS] GR-P3-05: 11 cells under green arrows left out
-Calibrated threshold (P99 of 330 negative-control cells): 0.0592
+Calibrated threshold (P99 of 331 negative-control cells): 0.1047
 [PASS] GR-P3-06: reading 1, leave-one-out on the negative controls: Fig4C scored with the Fig4B threshold = 1.5% positive; Fig4B scored with the Fig4C threshold = 1.0% positive (limit 5%)
 [PASS] GR-P3-07: planted control: 40% positive cells planted, 40.5% recovered (seed 731905)
+[PASS] GR-P3-11: threshold 95% bootstrap CI 0.0898 to 0.1221 (2000 resamples, seed 874032); point estimate 0.1047
+Stain vectors used: Fig2 Hematoxylin (0.794, 0.601, 0.090); Fig2 DAB (0.231, 0.422, 0.877); Fig4 Hematoxylin (0.804, 0.582, 0.124); Fig4 DAB (0.240, 0.463, 0.853)
  name               role  n_cells  positive_pct  positive_pct_default  mean_dab_positive  hscore_default  manual_frequency_pct manual_intensity
-Fig2B   positive_control     1452        46.694                41.185              0.471          79.477                   NaN         Positive
-Fig2C positive_reference     1548        68.992                32.235              0.213          37.145                   NaN             High
-Fig2D positive_reference     1659        41.230                24.955              0.249          29.958                   NaN             High
-Fig4A   positive_control      206        47.573                42.718              0.363          59.709                   NaN         Positive
-Fig4B   negative_control      195         1.026                 0.000              0.072           0.000                   0.0         Negative
-Fig4C   negative_control      135         1.481                 0.000              0.101           0.000                   0.0         Negative
-Fig4D               test      178        39.888                 0.000              0.077           0.000                  30.0             Weak
-Fig4E               test      217        28.571                 0.000              0.074           0.000                  80.0             Weak
-Fig4F               test      191        73.822                 3.141              0.117           3.141                  90.0         Moderate
-Fig4G               test      192        57.812                 1.042              0.119           1.042                  90.0         Moderate
-Fig4H               test      230        78.696                47.826              0.242          53.913                 100.0           Strong
-Fig4I               test      234        69.231                58.547              0.386          99.145                 100.0           Strong
-Fig4J               test      166        75.301                 0.000              0.097           0.000                  70.0             Weak
-Fig4K               test      185        43.243                11.892              0.160          11.892                  80.0           Strong
-Fig4L               test      262        83.969                15.649              0.149          16.412                  90.0           Strong
-[PASS] GR-P3-08: reading 2, positive controls: lowest 46.7% against highest negative control 1.5%
-Positive references (Fig 2C, 2D, tumours with high TRPM4): Fig2C 69.0%, Fig2D 41.2%
+Fig2B   positive_control     1437        48.156                45.094              0.510          92.415                   NaN         Positive
+Fig2C positive_reference     1614        72.491                44.919              0.249          51.983                   NaN             High
+Fig2D positive_reference     1731        49.567                34.431              0.278          42.808                   NaN             High
+Fig4A   positive_control      219        50.685                49.315              0.392          73.059                   NaN         Positive
+Fig4B   negative_control      196         1.020                 0.000              0.117           0.000                   0.0         Negative
+Fig4C   negative_control      135         1.481                 0.741              0.196           0.741                   0.0         Negative
+Fig4D               test      171        38.596                 0.000              0.122           0.000                  30.0             Weak
+Fig4E               test      220        25.909                 0.000              0.122           0.000                  80.0             Weak
+Fig4F               test      195        69.231                 4.615              0.148           4.615                  90.0         Moderate
+Fig4G               test      191        47.120                 3.141              0.149           3.141                  90.0         Moderate
+Fig4H               test      233        79.399                60.515              0.271          68.670                 100.0           Strong
+Fig4I               test      246        69.919                63.008              0.402         103.252                 100.0           Strong
+Fig4J               test      159        66.667                 1.258              0.133           1.258                  70.0             Weak
+Fig4K               test      190        48.421                22.632              0.206          23.684                  80.0           Strong
+Fig4L               test      251        84.861                31.474              0.194          31.873                  90.0           Strong
+[PASS] GR-P3-08: reading 2, positive controls: lowest 48.2% against highest negative control 1.5%
+Positive references (Fig 2C, 2D, tumours with high TRPM4): Fig2C 72.5%, Fig2D 49.6%
+Test-panel cells between the calibrated threshold and 0.2: 36.7%
                                                                                            measure  n    value      p
-                                  Spearman rho, QuPath positive % (calibrated) vs manual frequency  9   0.5044 0.1661
-                                 Spearman rho, QuPath positive % (default 0.2) vs manual frequency  9   0.8609 0.0029
-                                Mean difference, QuPath minus manual frequency (percentage points)  9 -19.9407    NaN
-                                                                      Lower 95% limit of agreement  9 -59.6150    NaN
-                                                                      Upper 95% limit of agreement  9  19.7336    NaN
-                                   Spearman rho, mean DAB OD of positive cells vs manual intensity  9   0.9354 0.0002
+  Spearman rho, QuPath positive % (calibrated) vs manual frequency (exact two-sided permutation p)  9   0.6840 0.0472
+                                 Spearman rho, QuPath positive % (default 0.2) vs manual frequency  9   0.8457 0.0060
+                                 Spearman rho at the lower bootstrap threshold vs manual frequency  9   0.2650 0.4907
+                                 Spearman rho at the upper bootstrap threshold vs manual frequency  9   0.7524 0.0234
+                                                      Spearman rho (calibrated), Fig 4J set to 50%  9   0.6840 0.0472
+                                                     Spearman rho (default 0.2), Fig 4J set to 50%  9   0.8457 0.0060
+                                Mean difference, QuPath minus manual frequency (percentage points)  9 -22.2086    NaN
+                                                                      Lower 95% limit of agreement  9 -61.3767    NaN
+                                                                      Upper 95% limit of agreement  9  16.9595    NaN
+                                   Spearman rho, mean DAB OD of positive cells vs manual intensity  9   0.9354 0.0016
 Jonckheere-Terpstra statistic, weak < moderate < strong (exact one-sided p over 1260 arrangements)  9  26.0000 0.0008
 [PASS] GR-P3-10: agreement computed for 9 test panels (reported as observed; readings 1 and 2 met)
 Figure written: Part3_Agreement_scatter.svg / .png
@@ -39,4 +46,4 @@ Figure written: Part3_Agreement_intensity.svg / .png
 Figure written: Part3_Agreement_DABhist.svg / .png
 Figure written: Part3_Agreement_cellmaps.svg / .png
 Table written: Part3_Agreement_results.xlsx
-Done: 9 PASS / 0 WARN / 0 FAIL
+Done: 10 PASS / 0 WARN / 0 FAIL

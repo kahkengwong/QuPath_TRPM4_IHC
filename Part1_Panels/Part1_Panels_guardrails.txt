@@ -3,8 +3,8 @@ GR-P1-01	PASS	Fig2 loaded, 2177 x 1683 px
 GR-P1-02	PASS	Fig2: 4 panels found (2 columns x 2 rows)
 GR-P1-01	PASS	Fig4 loaded, 2100 x 2149 px
 GR-P1-02	PASS	Fig4: 12 panels found (3 columns x 4 rows)
-GR-P1-03	PASS	Fig2: scale bar 84.7 px = 50 um in 3 of 3 panels; pixel size 0.5906 um
-GR-P1-03	PASS	Fig4: scale bar 82.8 px = 25 um in 12 of 12 panels; pixel size 0.3018 um
+GR-P1-03	PASS	Fig2: scale bar 84.7 px = 50 um in 3 of 3 panels; pixel size 0.5906 µm
+GR-P1-03	PASS	Fig4: scale bar 82.8 px = 25 um in 12 of 12 panels; pixel size 0.3018 µm
 GR-P1-04	PASS	15 regions clear of labels, scale bars and frames (longest dark run 36 px)
 GR-P1-05	PASS	planted check: a full-panel region on Fig4A gives a dark run of 82 px and is caught
 GR-P1-07	PASS	1 green arrow area(s) inside regions (Fig2C); cells there are left out in Part 3

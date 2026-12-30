@@ -72,8 +72,13 @@ MANUAL_NOTE = ("Fig 4J is labelled 70% in the figure; the Results text of the "
                "paper gives 50% for the fibroadenoma. The figure label is used.")
 
 # QuPath detection settings written into the Part 2 scripts
-# Nuclei are detected on haematoxylin OD. Optical density sum (version 1) also
-# picked up DAB-stained membranes as nuclei in the strongly stained panels.
+# Nuclei are detected on haematoxylin OD. Optical density sum also picked up
+# DAB-stained membranes as nuclei in the strongly stained panels.
+# Stain vectors start from the QuPath defaults and are then estimated in each
+# figure on its positive-control panel (QuPath estimateStains: min OD 0.05,
+# max OD 1.0, 1% extremes ignored). The background stays at 255 255 255; the
+# brightest pixels of that panel are checked to be near white.
+STAIN_PANEL = {"Fig2": "Fig2B", "Fig4": "Fig4A"}
 QP = dict(
     stains='{"Name" : "H-DAB default", "Stain 1" : "Hematoxylin", '
            '"Values 1" : "0.65111 0.70119 0.29049", "Stain 2" : "DAB", '
@@ -273,7 +278,7 @@ for tag, cfg in FIGS.items():
     guard("GR-P1-03", status, f"{tag}: scale bar {agree.bar_px.mean():.1f} px = "
           f"{cfg['bar_um']:.0f} um in {len(agree)} of "
           f"{len(bars[bars.figure == tag])} panels; pixel size "
-          f"{pixel_um[tag]:.4f} um")
+          f"{pixel_um[tag]:.4f} \u00b5m")
 stop_if_failed()
 
 # ---------------------------------------------------------------- regions
@@ -347,7 +352,7 @@ for ax, tag in zip(axes, ["Fig2", "Fig4"]):
         ax.add_patch(MplPolygon([(e.x0, e.y0), (e.x1, e.y0), (e.x1, e.y1), (e.x0, e.y1)],
                                 closed=True, fill=False, edgecolor="#777777",
                                 linewidth=1.4, linestyle="--"))
-    ax.set_title(f"{tag}: analysis regions (pixel size {pixel_um[tag]:.3f} um)",
+    ax.set_title(f"{tag}: analysis regions (pixel size {pixel_um[tag]:.3f} \u00b5m)",
                  fontsize=10)
     ax.axis("off")
 for ext in ("svg", "png"):
@@ -392,7 +397,9 @@ with open(os.path.join(OUT1, "Part1_Panels_prespecified.txt"), "w",
           encoding="utf-8") as fh:
     fh.write(f"Written {datetime.datetime.now():%Y-%m-%d %H:%M}, before QuPath was run.\n\n")
     fh.write("Settings fixed before analysis\n")
-    fh.write("- QuPath default H-DAB stain vectors, background 255 255 255.\n")
+    fh.write("- Stain vectors estimated by QuPath on the positive-control panel of each "
+             "figure (Fig2B, Fig4A), starting from the H-DAB defaults; background "
+             "255 255 255.\n")
     fh.write("- Positive cell detection as in Part1_Panels_regions.xlsx "
              "(score compartment Cell: DAB OD mean).\n")
     fh.write("- Positivity threshold = 99th percentile of Cell: DAB OD mean over "
@@ -421,6 +428,8 @@ GROOVY = r'''// ================================================================
 import qupath.lib.objects.PathObjects
 import qupath.lib.roi.ROIs
 import qupath.lib.regions.ImagePlane
+import qupath.lib.regions.RegionRequest
+import qupath.lib.analysis.algorithms.EstimateStainVectors
 
 def OUT_DIR = "{OUT_DIR}"
 def TAG = "{TAG}"
@@ -436,6 +445,37 @@ setImageType('BRIGHTFIELD_H_DAB')
 setColorDeconvolutionStains('{STAINS}')
 setPixelSizeMicrons({PIX}, {PIX})
 removeAllObjects()
+
+// stain vectors and background estimated on the positive-control panel
+def EST = {EST}
+def img = server.readRegion(RegionRequest.createInstance(server.getPath(), 1.0,
+                            EST[1] as int, EST[2] as int, EST[3] as int, EST[4] as int))
+def rgb = img.getRGB(0, 0, img.getWidth(), img.getHeight(), null, 0, img.getWidth())
+def bright = (0..2).collect {{ ch -> def v = rgb.collect {{ (it >> (16 - 8 * ch)) & 0xff }}.sort()
+                                     v[(int) Math.floor(0.999 * (v.size() - 1))] }}
+if (bright.any {{ it < 240 }})
+    throw new RuntimeException("FAIL GR-P2-07: brightest pixels " + bright + " are not near white")
+def bg = [255, 255, 255]
+def s0 = getCurrentImageData().getColorDeconvolutionStains()
+def st = EstimateStainVectors.estimateStains(img, s0, 0.05, 1.0, 1.0, true)
+def angle = {{ a, b -> Math.toDegrees(Math.acos(Math.min(1.0d, (0..2).sum {{ a[it] * b[it] }} as double))) }}
+def rows = []
+for (k in [1, 2]) {{
+    def v = st.getStain(k).getArray()
+    def v0 = s0.getStain(k).getArray()
+    def ang = angle(v, v0)
+    rows << [st.getStain(k).getName(), v[0], v[1], v[2], ang]
+    if (ang > 30)
+        throw new RuntimeException("FAIL GR-P2-07: " + st.getStain(k).getName() +
+                                   " vector is " + String.format("%.1f", ang) + " degrees from the default")
+}}
+getCurrentImageData().setColorDeconvolutionStains(st)
+new File(OUT_DIR + "/Part2_QuPath_" + TAG + "_stains.tsv").withWriter("UTF-8") {{ w ->
+    w.println("stain\tr\tg\tb\tdegrees_from_default\testimated_on\tbackground_rgb\tbrightest_rgb_p99.9")
+    for (r in rows) w.println((r + [EST[0], bg.join(" "), bright.join(" ")]).join("\t"))
+}}
+println "[PASS] GR-P2-07: stain vectors estimated on " + EST[0] + " (brightest pixels " + bright.join(" ") + "; " +
+        rows.collect {{ it[0] + " " + String.format("%.1f", it[4]) + " deg from default" }}.join(", ") + ")"
 
 def plane = ImagePlane.getDefaultPlane()
 def regions = [
@@ -502,8 +542,13 @@ for tag, cfg in FIGS.items():
         xs = ", ".join(f"{p[0]:.1f}" for p in r["polygon"])
         ys = ", ".join(f"{p[1]:.1f}" for p in r["polygon"])
         lines.append(f'    ["{r["name"]}", [{xs}], [{ys}]]')
+    er = next(r for r in region_rows if r["name"] == STAIN_PANEL[tag])
+    ex = [p[0] for p in er["polygon"]]
+    ey = [p[1] for p in er["polygon"]]
+    est = (f'["{er["name"]}", {int(min(ex))}, {int(min(ey))}, '
+           f'{int(max(ex) - min(ex))}, {int(max(ey) - min(ey))}]')
     text = GROOVY.format(TAG=tag, OUT_DIR=win_out, MIN_CELLS=QP["min_cells"],
-                         W=cfg["size"][0], H=cfg["size"][1], STAINS=QP["stains"],
+                         W=cfg["size"][0], H=cfg["size"][1], STAINS=QP["stains"], EST=est,
                          PIX=f"{pixel_um[tag]:.5f}", REGIONS=",\n".join(lines),
                          PARAMS=QP["params"])
     with open(os.path.join(OUT2, f"Part2_QuPath_{tag}.groovy"), "w",
