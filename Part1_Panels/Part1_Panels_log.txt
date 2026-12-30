@@ -1,4 +1,4 @@
-Part1_Panels_code.py  2026-12-31 04:11
+Part1_Panels_code.py  2026-12-31 04:58
 Root: /mnt/c/Users/Wong/Desktop/UK_applications_Dec2026/Imperial_3/QuPath_TRPM4_IHC
 Windows root used in the QuPath scripts: C:/Users/Wong/Desktop/UK_applications_Dec2026/Imperial_3/QuPath_TRPM4_IHC
 [PASS] GR-P1-01: Fig2 loaded, 2177 x 1683 px

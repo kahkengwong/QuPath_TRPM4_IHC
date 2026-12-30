@@ -38,7 +38,7 @@ for (r in regions) {
 println "[PASS] GR-P2-02: " + regions.size() + " regions added"
 
 selectAnnotations()
-runPlugin('qupath.imagej.detect.cells.PositiveCellDetection', '{"detectionImageBrightfield": "Optical density sum", "requestedPixelSizeMicrons": 0.6, "backgroundRadiusMicrons": 8.0, "backgroundByReconstruction": true, "medianRadiusMicrons": 0.0, "sigmaMicrons": 1.5, "minAreaMicrons": 10.0, "maxAreaMicrons": 400.0, "threshold": 0.1, "maxBackground": 2.0, "watershedPostProcess": true, "excludeDAB": false, "cellExpansionMicrons": 5.0, "includeNuclei": true, "smoothBoundaries": true, "makeMeasurements": true, "thresholdCompartment": "Cell: DAB OD mean", "thresholdPositive1": 0.2, "thresholdPositive2": 0.4, "thresholdPositive3": 0.6, "singleThreshold": false}')
+runPlugin('qupath.imagej.detect.cells.PositiveCellDetection', '{"detectionImageBrightfield": "Hematoxylin OD", "requestedPixelSizeMicrons": 0.6, "backgroundRadiusMicrons": 8.0, "backgroundByReconstruction": true, "medianRadiusMicrons": 0.0, "sigmaMicrons": 1.5, "minAreaMicrons": 10.0, "maxAreaMicrons": 400.0, "threshold": 0.1, "maxBackground": 2.0, "watershedPostProcess": true, "excludeDAB": false, "cellExpansionMicrons": 5.0, "includeNuclei": true, "smoothBoundaries": true, "makeMeasurements": true, "thresholdCompartment": "Cell: DAB OD mean", "thresholdPositive1": 0.2, "thresholdPositive2": 0.4, "thresholdPositive3": 0.6, "singleThreshold": false}')
 
 def cells = getCellObjects() as List
 def measure = { ml, k -> try { ml.get(k) } catch (MissingMethodException e) { ml.getMeasurementValue(k) } }
@@ -69,7 +69,8 @@ new File(OUT_DIR + "/Part2_QuPath_" + TAG + "_cells.tsv").withWriter("UTF-8") { 
     for (c in cells) {
         def ml = c.getMeasurementList()
         def nroi = c.getNucleusROI()
-        w.println([c.getParent()?.getName(), c.getROI().getCentroidX(), c.getROI().getCentroidY(),
+        def croi = nroi ?: c.getROI()
+        w.println([c.getParent()?.getName(), croi.getCentroidX(), croi.getCentroidY(),
                    nroi == null ? "" : nroi.getArea(),
                    measure(ml, keys[0]), measure(ml, keys[1]), measure(ml, keys[2]),
                    measure(ml, keys[3]),

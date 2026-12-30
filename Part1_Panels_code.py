@@ -72,11 +72,13 @@ MANUAL_NOTE = ("Fig 4J is labelled 70% in the figure; the Results text of the "
                "paper gives 50% for the fibroadenoma. The figure label is used.")
 
 # QuPath detection settings written into the Part 2 scripts
+# Nuclei are detected on haematoxylin OD. Optical density sum (version 1) also
+# picked up DAB-stained membranes as nuclei in the strongly stained panels.
 QP = dict(
     stains='{"Name" : "H-DAB default", "Stain 1" : "Hematoxylin", '
            '"Values 1" : "0.65111 0.70119 0.29049", "Stain 2" : "DAB", '
            '"Values 2" : "0.26917 0.56824 0.77759", "Background" : " 255 255 255"}',
-    params='{"detectionImageBrightfield": "Optical density sum", '
+    params='{"detectionImageBrightfield": "Hematoxylin OD", '
            '"requestedPixelSizeMicrons": 0.6, "backgroundRadiusMicrons": 8.0, '
            '"backgroundByReconstruction": true, "medianRadiusMicrons": 0.0, '
            '"sigmaMicrons": 1.5, "minAreaMicrons": 10.0, "maxAreaMicrons": 400.0, '
@@ -479,7 +481,8 @@ new File(OUT_DIR + "/Part2_QuPath_" + TAG + "_cells.tsv").withWriter("UTF-8") {{
     for (c in cells) {{
         def ml = c.getMeasurementList()
         def nroi = c.getNucleusROI()
-        w.println([c.getParent()?.getName(), c.getROI().getCentroidX(), c.getROI().getCentroidY(),
+        def croi = nroi ?: c.getROI()
+        w.println([c.getParent()?.getName(), croi.getCentroidX(), croi.getCentroidY(),
                    nroi == null ? "" : nroi.getArea(),
                    measure(ml, keys[0]), measure(ml, keys[1]), measure(ml, keys[2]),
                    measure(ml, keys[3]),

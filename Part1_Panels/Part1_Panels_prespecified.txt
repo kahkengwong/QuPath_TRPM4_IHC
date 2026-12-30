@@ -1,4 +1,4 @@
-Written 2026-12-31 04:11, before QuPath was run.
+Written 2026-12-31 04:58, before QuPath was run.
 
 Settings fixed before analysis
 - QuPath default H-DAB stain vectors, background 255 255 255.
