@@ -1,0 +1,19 @@
+Part1_Panels_code.py  2026-12-31 04:11
+Root: /mnt/c/Users/Wong/Desktop/UK_applications_Dec2026/Imperial_3/QuPath_TRPM4_IHC
+Windows root used in the QuPath scripts: C:/Users/Wong/Desktop/UK_applications_Dec2026/Imperial_3/QuPath_TRPM4_IHC
+[PASS] GR-P1-01: Fig2 loaded, 2177 x 1683 px
+[PASS] GR-P1-02: Fig2: 4 panels found (2 columns x 2 rows)
+[PASS] GR-P1-01: Fig4 loaded, 2100 x 2149 px
+[PASS] GR-P1-02: Fig4: 12 panels found (3 columns x 4 rows)
+[PASS] GR-P1-03: Fig2: scale bar 84.7 px = 50 um in 3 of 3 panels; pixel size 0.5906 um
+[PASS] GR-P1-03: Fig4: scale bar 82.8 px = 25 um in 12 of 12 panels; pixel size 0.3018 um
+[PASS] GR-P1-04: 15 regions clear of labels, scale bars and frames (longest dark run 36 px)
+[PASS] GR-P1-05: planted check: a full-panel region on Fig4A gives a dark run of 82 px and is caught
+[PASS] GR-P1-07: 1 green arrow area(s) inside regions (Fig2C); cells there are left out in Part 3
+Overlay figure written: Part1_Panels_overlay.svg / .png (black = analysis region, grey dashed = left out)
+Table written: Part1_Panels_regions.xlsx
+Pre-specified readings written: Part1_Panels_prespecified.txt
+QuPath script written: Part2_QuPath/Part2_QuPath_Fig2.groovy (3 regions)
+QuPath script written: Part2_QuPath/Part2_QuPath_Fig4.groovy (12 regions)
+[PASS] GR-P1-06: QuPath scripts written for Fig2 and Fig4
+Done: 10 PASS / 0 WARN / 0 FAIL

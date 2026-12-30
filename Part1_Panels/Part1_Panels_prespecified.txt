@@ -1,0 +1,16 @@
+Written 2026-12-31 04:11, before QuPath was run.
+
+Settings fixed before analysis
+- QuPath default H-DAB stain vectors, background 255 255 255.
+- Positive cell detection as in Part1_Panels_regions.xlsx (score compartment Cell: DAB OD mean).
+- Positivity threshold = 99th percentile of Cell: DAB OD mean over all cells in the two negative controls (Fig4B, Fig4C).
+
+Readings that decide whether the comparison is reported
+1) Each negative control, scored with the threshold from the other, has at most 5% positive cells.
+2) Both positive controls (Fig4A, Fig2B) have a higher positive % than either negative control.
+
+Reported as observed
+- Spearman correlation between QuPath positive % and the manual frequency for Fig4D-L (n = 9), at the calibrated threshold and at the QuPath default of 0.2.
+- Jonckheere-Terpstra trend of mean DAB OD of positive cells across manual intensity (weak < moderate < strong).
+
+Note: Fig 4J is labelled 70% in the figure; the Results text of the paper gives 50% for the fibroadenoma. The figure label is used.

@@ -1,0 +1,4 @@
+Image	Object ID	Object type	Name	Classification	Parent	ROI	Centroid X µm	Centroid Y µm	Area µm^2	Perimeter µm	Num Detections	Num 1+	Num 2+	Num 3+	Num Negative	Positive %	H-score	Allred proportion	Allred intensity	Allred score
+TRPM4_Fig2.tif	043082a2-0454-4f78-978b-7e7f34cf7463	Annotation	Fig2B		Root object (Image)	Polygon	968.2	229.82	277873.7	2152.7	2041	343	362	331	1005	50.76	100.93	4	2	6
+TRPM4_Fig2.tif	3f9f24b0-d246-4a05-b608-73b4781274ad	Annotation	Fig2C		Root object (Image)	Polygon	323.02	739.49	276914.1	2149.2	2599	799	211	49	1540	40.75	52.64	4	1	5
+TRPM4_Fig2.tif	2d8496a1-a965-4280-9fbc-b029d0ee6716	Annotation	Fig2D		Root object (Image)	Polygon	968.2	739.49	277173.8	2150.4	2572	627	261	78	1606	37.56	53.77	4	1	5
