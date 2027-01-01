@@ -1,13 +1,11 @@
-# =============================================================================
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Part2_QuPath_run.ps1
-# Purpose : Run the QuPath scripts written by Part 1 on TRPM4 Fig 2 and Fig 4
-#           (positive cell detection in each analysis region)
-# Usage   : powershell -ExecutionPolicy Bypass -File .\Part2_QuPath_run.ps1
-#           optional: -QuPathExe "C:\path\to\QuPath-x.y.z (console).exe"
-# Outputs : Part2_QuPath\Part2_QuPath_Fig2_cells.tsv, _panels.tsv, _cells_qupath.tsv
-#           Part2_QuPath\Part2_QuPath_Fig4_cells.tsv, _panels.tsv, _cells_qupath.tsv
-#           Part2_QuPath\Part2_QuPath_log.txt
-# =============================================================================
+# Runs the Part 1 QuPath scripts on TRPM4 Fig 2 and Fig 4 (positive cell
+# detection in each analysis region).
+# Usage  : powershell -ExecutionPolicy Bypass -File .\Part2_QuPath_run.ps1
+#          optional: -QuPathExe "C:\path\to\QuPath-x.y.z (console).exe"
+# Outputs: Part2_QuPath\ (cell and panel tables for each figure, log)
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 param([string]$QuPathExe = "")
 
 $ErrorActionPreference = "Continue"
