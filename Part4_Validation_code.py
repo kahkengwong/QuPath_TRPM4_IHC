@@ -1,20 +1,11 @@
-# =============================================================================
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Part4_Validation_code.py
-# Purpose : Follow-up checks on the Part 3 results. Draws close-ups of the cell
-#           calls in five panels, a Bland-Altman plot of QuPath against the
-#           manual frequency, and a cell-level linear mixed model of DAB OD on
-#           manual intensity with cells nested in panels. The mixed model is
-#           tested by an exact permutation of panel labels and checked with
-#           planted and null simulations.
-# Usage   : python3 Part4_Validation_code.py     (run from the repository root)
-# Inputs  : Part3_Agreement/Part3_Agreement_results.xlsx
-#           Part1_Panels/Part1_Panels_regions.xlsx, images/TRPM4_Fig2.tif, _Fig4.tif
-# Outputs : Part4_Validation/Part4_Validation_results.xlsx
-#           Part4_Validation/Part4_Validation_closeup_<panel>.svg / .png (5 panels)
-#           Part4_Validation/Part4_Validation_BlandAltman.svg / .png
-#           Part4_Validation/Part4_Validation_MixedModel.svg / .png
-#           Part4_Validation/Part4_Validation_log.txt, _guardrails.txt
-# =============================================================================
+# Follow-up checks on the Part 3 results: cell close-ups, a Bland-Altman plot,
+# and a cell-level mixed model of DAB OD on manual intensity, tested by
+# permutation.
+# Usage  : python3 Part4_Validation_code.py
+# Outputs: Part4_Validation/ (log, guardrails, workbook, figures)
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 import os
 import sys
