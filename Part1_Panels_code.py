@@ -1,17 +1,11 @@
-# =============================================================================
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Part1_Panels_code.py
-# Purpose : Locate the panels in Fig 2 and Fig 4 of Wong & Hussain, PLOS One
-#           2020 (TRPM4 IHC), measure the scale bars to set the pixel size,
-#           define one analysis region per panel that avoids labels and scale
-#           bars, and write the QuPath scripts run in Part 2.
-# Usage   : python3 Part1_Panels_code.py      (run from the repository root)
-# Inputs  : images/TRPM4_Fig2.tif, images/TRPM4_Fig4.tif
-# Outputs : Part1_Panels/Part1_Panels_regions.xlsx
-#           Part1_Panels/Part1_Panels_overlay.svg / .png
-#           Part1_Panels/Part1_Panels_prespecified.txt
-#           Part1_Panels/Part1_Panels_log.txt, Part1_Panels_guardrails.txt
-#           Part2_QuPath/Part2_QuPath_Fig2.groovy, Part2_QuPath_Fig4.groovy
-# =============================================================================
+# Finds the panels in TRPM4 Fig 2 and Fig 4 (Wong & Hussain, PLOS One 2020),
+# sets the pixel size from the scale bars, and writes the QuPath scripts.
+# Usage  : python3 Part1_Panels_code.py
+# Outputs: Part1_Panels/ (log, guardrails, workbook, figure, pre-specified file),
+#          Part2_QuPath/Part2_QuPath_Fig2.groovy, Part2_QuPath_Fig4.groovy
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 import os
 import sys
@@ -40,15 +34,15 @@ FIGS = {
                  letters="ABCDEFGHIJKL", analyse="ABCDEFGHIJKL", bar_um=25.0,
                  bar_panels="ABCDEFGHIJKL", corner=(0.14, 0.14), bottom=0.86),
 }
-EDGE_PX = 8              # inset from the panel frame
-WHITE_LEVEL = 235        # grey level counted as white gutter
-GUTTER_FRAC = 0.97       # fraction of white pixels that marks a gutter line
-DARK_LEVEL = 70          # grey level counted as scale-bar black
-BAR_TOL_PX = 3           # panels must agree within this many pixels
-ARROW_MARGIN_PX = 12     # margin around a green arrow left out of the analysis
-TEXT_LEVEL = 40          # grey level of printed lines (tissue stays above it)
-MIN_BAR_PX = 40          # shortest run accepted as a scale bar
-TEXT_RUN_PX = 60         # straight run of printed black that marks a label or bar
+EDGE_PX = 8              
+WHITE_LEVEL = 235        
+GUTTER_FRAC = 0.97       
+DARK_LEVEL = 70          
+BAR_TOL_PX = 3           
+ARROW_MARGIN_PX = 12     
+TEXT_LEVEL = 40          
+MIN_BAR_PX = 40          
+TEXT_RUN_PX = 60        
 
 # Manual scores printed on Fig 4 (frequency %, intensity); role of each panel
 MANUAL = [
@@ -73,11 +67,6 @@ MANUAL_NOTE = ("Fig 4J is labelled 70% in the figure; the Results text of the "
 
 # QuPath detection settings written into the Part 2 scripts
 # Nuclei are detected on haematoxylin OD. Optical density sum also picked up
-# DAB-stained membranes as nuclei in the strongly stained panels.
-# Stain vectors start from the QuPath defaults and are then estimated in each
-# figure on its positive-control panel (QuPath estimateStains: min OD 0.05,
-# max OD 1.0, 1% extremes ignored). The background stays at 255 255 255; the
-# brightest pixels of that panel are checked to be near white.
 STAIN_PANEL = {"Fig2": "Fig2B", "Fig4": "Fig4A"}
 QP = dict(
     stains='{"Name" : "H-DAB default", "Stain 1" : "Hematoxylin", '
