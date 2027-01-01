@@ -61,32 +61,6 @@ python3 Part4_Validation_code.py
 | False-positive rate (Part 4) | 40 simulated data sets with no grade effect | Reported for the mixed model and for a regression that treats cells as independent. |
 | Consistency with Part 3 (Part 4) | Bland-Altman values | Must match those from Part 3. |
 
-## Limitations
-
-| Topic | Limitation |
-|---|---|
-| Image source | The images are single microscope fields resized for publication. In the paper, I scored whole tissue microarray cores. |
-| Panel selection | The panels were chosen for the paper to illustrate each grade. Agreement is likely higher than on a random set of cores. |
-| Cell types | The manual frequency counts tumour cells only. Stromal and inflammatory cells in each region lower the QuPath positive %. |
-| Threshold | The threshold is set in Fig 4. Unstained cells in the positive controls, mostly from Fig 2B, have lower DAB OD than the Fig 4 negative-control cells (peaks near 0.01 and 0.05). The threshold is therefore conservative for Fig 2. |
-| Nucleus detection | Some pale tumour nuclei are not detected (Fig 4H close-up). Detection was checked visually on the close-ups but not against a manual nucleus count. |
-| Measurement area | `Cell: DAB OD mean` covers the nucleus and 5 µm around it. In large tumour cells, part of the membrane may lie beyond this and be missed. |
-| Sample size | With nine scored panels, the agreement statistics are descriptive. |
-| Part 4 | Part 4 was added after Part 3, and its results are reported as observed. |
-| Fig 4J label | The figure gives 70%, but the Results text of the paper gives 50% for this fibroadenoma. I used the figure label. Setting it to 50% does not change its rank or any Spearman result. |
-
-## Limitations
-
-- The images are single microscope fields resized for publication. In the paper, I scored whole tissue microarray cores.
-- The panels were chosen for the paper to illustrate each grade. Agreement on these examples is likely to be higher than on a random set of cores.
-- The manual frequency counts tumour cells only. Each region also contains stromal and inflammatory cells, which lowers the QuPath positive %.
-- The threshold is set in Fig 4. Unstained cells in the positive controls, mostly from Fig 2B, have lower DAB OD than the Fig 4 negative-control cells (peaks near 0.01 and 0.05). The threshold is therefore conservative for Fig 2.
-- Some pale tumour nuclei are not detected (see the Fig 4H close-up). Detection was checked visually on the close-ups but not against a manual nucleus count.
-- Cell: DAB OD mean covers the nucleus and 5 µm around it. In large tumour cells, part of the membrane may lie beyond this and be missed.
-- With nine scored panels, the agreement statistics are descriptive.
-- Part 4 was added after Part 3, and its results are reported as observed.
-- Fig 4J is labelled 70% in the figure, but the Results text of the paper gives 50% for this fibroadenoma. I used the figure label. Setting it to 50% does not change its rank or any Spearman result.
-
 ## Results
 
 QuPath DAB intensity ranked the tumour panels in the same order as the published intensity grades. No single threshold reproduced the published frequencies. All guardrails passed.
@@ -182,6 +156,16 @@ At the calibrated threshold, QuPath gave values 22.2 percentage points below the
 **Bland-Altman plots.** The difference between QuPath and the manual frequency (y-axis), compared with their mean (x-axis), at the calibrated threshold (left) and the QuPath default (right). Solid lines mark the mean difference, and dashed lines mark the 95% limits of agreement.
 
 Full results are in `Part3_Agreement/Part3_Agreement_results.xlsx` and `Part4_Validation/Part4_Validation_results.xlsx`, with the data behind each plot in its own sheet.
+
+## Limitations
+
+| Topic | Limitation |
+|---|---|
+| Images and panels | The images are single microscope fields resized for publication, and in the paper I scored whole tissue microarray cores. The panels were also chosen to illustrate each grade. Agreement is likely higher than on a random set of cores. |
+| Cell detection and measurement | The manual frequency counts tumour cells only, but each region also contains stromal and inflammatory cells, which lower the QuPath positive %. Some pale tumour nuclei are not detected (Fig 4H close-up), and detection was checked visually but not against a manual nucleus count. Cell: DAB OD mean covers the nucleus and 5 µm around it and may miss membrane staining in large tumour cells. |
+| Threshold | The threshold is set in Fig 4. Unstained cells in the positive controls, mostly from Fig 2B, have lower DAB OD than the Fig 4 negative-control cells (peaks near 0.01 and 0.05). The threshold is therefore conservative for Fig 2. |
+| Sample size and analysis order | With nine scored panels, the agreement statistics are descriptive. Part 4 was added after Part 3, and its results are reported as observed. |
+| Fig 4J label | The figure gives 70%, but the Results text of the paper gives 50% for this fibroadenoma. I used the figure label. Setting it to 50% does not change its rank or any Spearman result. |
 
 ## Citation
 
