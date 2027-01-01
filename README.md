@@ -46,22 +46,34 @@ python3 Part3_Agreement_code.py
 python3 Part4_Validation_code.py
 ```
 
-## Settings
-
-- Stain vectors: estimated in each figure on its positive-control panel (Fig 2B and Fig 4A) with the QuPath stain vector estimator (minimum OD 0.05, maximum OD 1.0, and 1% extremes ignored), starting from the QuPath H-DAB defaults. The background is 255 255 255, which matches the brightest pixels of those panels.
-- Cell detection: positive cell detection on haematoxylin OD, with requested pixel size 0.6 µm, threshold 0.1, and cell expansion 5 µm. Cells are scored on Cell: DAB OD mean.
-- Positivity threshold: the 99th percentile of Cell: DAB OD mean over all cells in the two negative controls (Fig 4B and 4C, normal breast tissue scored negative in the paper).
-- The readings that decide whether the comparison is reported are in `Part1_Panels/Part1_Panels_prespecified.txt`, which Part 1 writes before QuPath is run.
-
 ## Controls
 
-- **Negative controls.** Fig 4B and 4C. Each is also scored with the threshold from the other control (leave-one-out) and must have 5% positive cells or fewer.
-- **Positive controls.** Fig 4A and Fig 2B (appendix glands). Both must have a higher positive % than either negative control.
-- **Positive references.** Fig 2C and 2D, the breast cancers with high TRPM4 in the paper.
-- **Planted controls.** In the negative-control cells, 40% are given high DAB values, and scoring must return 40% positive. A region drawn over a whole panel, including its label, must be caught by the label check.
-- **Threshold uncertainty.** The threshold is bootstrapped 2,000 times within each negative control, and the frequency comparison is repeated at both ends of its 95% CI.
-- **Default threshold.** Positive % is also reported at the QuPath default of 0.2 as a sensitivity analysis.
-- **Mixed model controls (Part 4).** In 40 simulated data sets with a known slope, the model must recover the slope. Another 40 data sets with no grade effect give the false-positive rate for the mixed model and for a regression that treats cells as independent. Part 4 also checks that its Bland-Altman values match those from Part 3.
+| Control | Panels or data | Check |
+|---|---|---|
+| Negative controls | Fig 4B and 4C | 5% positive cells or fewer, also when each is scored with the threshold from the other control (leave-one-out). |
+| Positive controls | Fig 4A and Fig 2B (appendix glands) | Higher positive % than either negative control. |
+| Positive references | Fig 2C and 2D | Breast cancers with high TRPM4 in the paper. |
+| Planted DAB | Negative-control cells | 40% of cells are given high DAB values, and scoring must return 40% positive. |
+| Planted panel region | A region drawn over a whole panel, including its label | Must be caught by the label check. |
+| Threshold uncertainty | Fig 4B and 4C | The threshold is bootstrapped 2,000 times within each negative control. The frequency comparison is repeated at both ends of its 95% CI. |
+| Default threshold | All panels | Positive % is also reported at the QuPath default of 0.2 as a sensitivity analysis. |
+| Slope recovery (Part 4) | 40 simulated data sets with a known slope | The mixed model must recover the slope. |
+| False-positive rate (Part 4) | 40 simulated data sets with no grade effect | Reported for the mixed model and for a regression that treats cells as independent. |
+| Consistency with Part 3 (Part 4) | Bland-Altman values | Must match those from Part 3. |
+
+## Limitations
+
+| Topic | Limitation |
+|---|---|
+| Image source | The images are single microscope fields resized for publication. In the paper, I scored whole tissue microarray cores. |
+| Panel selection | The panels were chosen for the paper to illustrate each grade. Agreement is likely higher than on a random set of cores. |
+| Cell types | The manual frequency counts tumour cells only. Stromal and inflammatory cells in each region lower the QuPath positive %. |
+| Threshold | The threshold is set in Fig 4. Unstained cells in the positive controls, mostly from Fig 2B, have lower DAB OD than the Fig 4 negative-control cells (peaks near 0.01 and 0.05). The threshold is therefore conservative for Fig 2. |
+| Nucleus detection | Some pale tumour nuclei are not detected (Fig 4H close-up). Detection was checked visually on the close-ups but not against a manual nucleus count. |
+| Measurement area | `Cell: DAB OD mean` covers the nucleus and 5 µm around it. In large tumour cells, part of the membrane may lie beyond this and be missed. |
+| Sample size | With nine scored panels, the agreement statistics are descriptive. |
+| Part 4 | Part 4 was added after Part 3, and its results are reported as observed. |
+| Fig 4J label | The figure gives 70%, but the Results text of the paper gives 50% for this fibroadenoma. I used the figure label. Setting it to 50% does not change its rank or any Spearman result. |
 
 ## Limitations
 
