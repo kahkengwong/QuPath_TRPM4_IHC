@@ -77,9 +77,9 @@ Part 1 drew one region in each of the 15 panels, leaving out the panel letter, t
 
 ### Controls and threshold
 
-The estimated haematoxylin vectors differed from the QuPath default by 15° (Fig 2) and 15° (Fig 4), and the DAB vectors by 10° and 8°. The threshold was the 99th percentile of the 331 negative-control cells, a Cell: DAB OD mean of 0.105 (bootstrap 95% CI 0.090 to 0.122). At this threshold: (i) the negative controls Fig 4B and 4C had 1.0% and 1.5% positive cells, with the same values in the leave-one-out check; (ii) the positive controls Fig 4A and Fig 2B had 50.7% and 48.2%; (iii) the high-TRPM4 tumours Fig 2C and 2D had 72.5% and 49.6%; and (iv) the planted control returned 40.5% positive cells, compared with the 40% planted.
+The estimated haematoxylin vectors differed from the QuPath default by 15° (Fig 2) and 15° (Fig 4), and the DAB vectors by 10° and 8°. The threshold was the 99th percentile of the 331 negative-control cells, a Cell: DAB OD mean of 0.105 (bootstrap 95% CI 0.090 to 0.122). 
 
-The negative-control cells form a narrow peak near 0.05. Test-panel cells spread from near zero to above 0.4, and 36.7% of them lie between the calibrated threshold and the QuPath default. Each negative-control cell is worth 0.5% to 0.7% of its panel. The leave-one-out check can therefore detect only clear failures.
+At this threshold: (i) the negative controls Fig 4B and 4C had 1.0% and 1.5% positive cells, with the same values in the leave-one-out check; (ii) the positive controls Fig 4A and Fig 2B had 50.7% and 48.2%; (iii) the high-TRPM4 tumours Fig 2C and 2D had 72.5% and 49.6%; and (iv) the planted control returned 40.5% positive cells, compared with the 40% planted.
 
 <p align="center"><img src="Part3_Agreement/Part3_Agreement_DABhist.png" width="600" alt="DAB OD distribution"></p>
 
@@ -127,11 +127,16 @@ The mean DAB OD of QuPath-positive cells rose from the weak to the moderate to t
 
 ### Cell-level mixed model
 
-Cells from the same panel share staining and imaging conditions and are not independent. I therefore fitted a linear mixed model with a random intercept for each panel to the 1,116 QuPath-positive cells in the nine tumour panels: (i) DAB OD rose by 0.073 per grade (95% CI 0.023 to 0.123; Wald p = 0.004); (ii) an exact permutation test over all 1,260 ways of assigning the grades to the panels gave p = 0.0008, again the smallest possible value; and (iii) 54% of the variance lay between panels, and the published grade explained 48% of this between-panel variance.
+Cells from the same panel share staining and imaging conditions and are not independent. I therefore fitted a linear mixed model with a random intercept for each panel to the 1,116 QuPath-positive cells in the nine tumour panels: 
+(i) DAB OD rose by 0.073 per grade (95% CI 0.023 to 0.123; Wald p = 0.004); 
+(ii) an exact permutation test over all 1,260 ways of assigning the grades to the panels gave p = 0.0008, again the smallest possible value; 
+(iii) 54% of the variance lay between panels, and the published grade explained 48% of this between-panel variance.
 
 This model uses positive cells only, whose values all lie above the threshold. A second model on all 1,856 cells gave a smaller slope of 0.053 per grade (95% CI 0.014 to 0.092; permutation p = 0.004). The Spearman, Jonckheere-Terpstra, and mixed model tests all rest on the same nine panels and are not independent confirmations.
 
-Both simulation controls used the panel sizes and variances of the fitted model: (i) with a planted slope of 0.05, the mean estimate was 0.049, and the 95% CI contained 0.05 in 39 of 40 data sets; and (ii) with no grade effect, the mixed model gave p < 0.05 in 5 of 40 data sets, compared with 31 of 40 for a regression that treats cells as independent. The Wald p of the mixed model may therefore be somewhat liberal with nine panels, and the permutation p is the one to rely on. These simulations use normally distributed data. They check the code and the effect of clustering, but not robustness to the skewed and uneven spread of the real panels.
+Both simulation controls used the panel sizes and variances of the fitted model: 
+(i) with a planted slope of 0.05, the mean estimate was 0.049, and the 95% CI contained 0.05 in 39 of 40 data sets; 
+(ii) with no grade effect, the mixed model gave p < 0.05 in 5 of 40 data sets, compared with 31 of 40 for a regression that treats cells as independent. 
 
 <p align="center"><img src="Part4_Validation/Part4_Validation_MixedModel.png" width="760" alt="Mixed model"></p>
 
