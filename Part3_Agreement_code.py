@@ -1,19 +1,11 @@
-# =============================================================================
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Part3_Agreement_code.py
-# Purpose : Score each analysis region from the QuPath cell tables, set the
-#           positivity threshold on the negative controls, check the controls,
-#           and compare QuPath with the published manual scores (Fig 4D-L).
-# Usage   : python3 Part3_Agreement_code.py      (run from the repository root)
-# Inputs  : Part1_Panels/Part1_Panels_regions.xlsx
-#           Part2_QuPath/Part2_QuPath_Fig2_cells.tsv, Part2_QuPath_Fig4_cells.tsv
-# Outputs : Part3_Agreement/Part3_Agreement_results.xlsx
-#           Part3_Agreement/Part3_Agreement_scatter.svg / .png
-#           Part3_Agreement/Part3_Agreement_intensity.svg / .png
-#           Part3_Agreement/Part3_Agreement_DABhist.svg / .png
-#           Part3_Agreement/Part3_Agreement_cellmaps.svg / .png
-#           Part3_Agreement/Part3_Agreement_log.txt, _guardrails.txt
-#           (input also read: Part2_QuPath/Part2_QuPath_<fig>_stains.tsv)
-# =============================================================================
+# Scores each analysis region from the QuPath cell tables, sets the positivity
+# threshold on the negative controls, and compares QuPath with the published
+# manual scores (Fig 4D-L).
+# Usage  : python3 Part3_Agreement_code.py
+# Outputs: Part3_Agreement/ (log, guardrails, workbook, figures)
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 import os
 import sys
@@ -36,15 +28,15 @@ OUT = os.path.join(ROOT, "Part3_Agreement")
 os.makedirs(OUT, exist_ok=True)
 
 # ---------------------------------------------------------------- settings
-NEG = ["Fig4B", "Fig4C"]                 # negative controls (calibration)
-POS = ["Fig4A", "Fig2B"]                 # positive controls
-TEST = [f"Fig4{x}" for x in "DEFGHIJKL"] # panels with manual scores
-CAL_PCTL = 99.0                          # percentile of negative-control cells
-LOO_MAX_FP = 5.0                         # reading 1: max % positive, leave-one-out
-N_BOOT = 2000                            # bootstrap resamples for the threshold CI
-SEED_BOOT = 874032                       # drawn at random before the first run
-J_TEXT_PCT = 50                          # Fig 4J frequency in the Results text
-DEFAULT_TIERS = (0.2, 0.4, 0.6)          # QuPath default 1+/2+/3+ thresholds
+NEG = ["Fig4B", "Fig4C"]                 
+POS = ["Fig4A", "Fig2B"]                 
+TEST = [f"Fig4{x}" for x in "DEFGHIJKL"] 
+CAL_PCTL = 99.0                          
+LOO_MAX_FP = 5.0                         
+N_BOOT = 2000                            
+SEED_BOOT = 874032                       
+J_TEXT_PCT = 50                          
+DEFAULT_TIERS = (0.2, 0.4, 0.6)          
 INTENSITY_RANK = {"Weak": 1, "Moderate": 2, "Strong": 3}
 COL_POS, COL_NEG, COL_TEST = "#00A651", "#7B3FA0", "#555555"
 GREYS = {"Weak": "#BBBBBB", "Moderate": "#777777", "Strong": "#000000"}
